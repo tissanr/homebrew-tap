@@ -1,8 +1,8 @@
 class Tilingmac < Formula
   desc "Automatic tiling for macOS with a main window, a stack and ten workspaces"
   homepage "https://github.com/tissanr/tiling-mac"
-  url "https://github.com/tissanr/tiling-mac/archive/refs/tags/v0.3.2.tar.gz"
-  sha256 "76c5c782f3116ea1ede17c761196daf0f2d7bce49d57ebf56e4402811fcbdf4a"
+  url "https://github.com/tissanr/tiling-mac/archive/refs/tags/v0.3.3.tar.gz"
+  sha256 "044e34f14e8659d28e2f4e5b4d90b93f4439d6f06fe32194b508dc9f61e35f77"
   license "MIT"
 
   depends_on macos: :ventura
@@ -11,18 +11,9 @@ class Tilingmac < Formula
     system "make", "app", "SWIFT_FLAGS=--disable-sandbox", "SIGN_IDENTITY=-"
     prefix.install ".build/TilingMac.app"
 
-    # `tilingmac` starts the app. The first run links it into ~/Applications (Finder, Spotlight,
-    # login items). That cannot happen during `brew install`, whose sandbox blocks writes to $HOME.
-    (bin/"tilingmac").write <<~SH
-      #!/bin/sh
-      app="#{opt_prefix}/TilingMac.app"
-      link="$HOME/Applications/TilingMac.app"
-      if [ ! -e "$link" ]; then
-        mkdir -p "$HOME/Applications" && ln -sfn "$app" "$link" &&
-          /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$link" >/dev/null 2>&1
-      fi
-      exec /usr/bin/open -a "$app" "$@"
-    SH
+    # `tilingmac` signs the app with a local certificate, links it into ~/Applications and starts it.
+    bin.install "scripts/tilingmac"
+    inreplace bin/"tilingmac", "@APP@", "#{opt_prefix}/TilingMac.app"
   end
 
   def caveats
@@ -30,12 +21,12 @@ class Tilingmac < Formula
       Start TilingMac with:
         tilingmac
 
-      The first run links TilingMac.app into ~/Applications. Grant access under
+      On its first run, tilingmac creates the self-signed certificate
+      "TilingMac Local Signing" in your login keychain and signs the app with it,
+      so Accessibility access stays across updates. Grant access under
       System Settings → Privacy & Security → Accessibility.
 
-      The app is built locally without a Developer ID, so macOS asks for this
-      access again after every upgrade: remove the old TilingMac entry from the
-      list and add the app again. Quit TilingMac before `brew upgrade`.
+      After `brew upgrade tilingmac`, quit TilingMac and run `tilingmac` once.
     EOS
   end
 
@@ -46,5 +37,6 @@ class Tilingmac < Formula
     assert_equal version.to_s,
       shell_output("/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' #{app}/Info.plist").strip
     system "codesign", "--verify", prefix/"TilingMac.app"
+    refute_match "@APP@", (bin/"tilingmac").read
   end
 end
