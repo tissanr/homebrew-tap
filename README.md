@@ -1,16 +1,16 @@
 # tissanr/tap
 
-Homebrew-Tap für meine Tools.
+Homebrew tap for my tools.
 
 ```bash
 brew tap tissanr/tap
 ```
 
-| Formel   | Beschreibung |
-|----------|--------------|
-| `mdview` | [MDView](https://github.com/tissanr/MumMD) – minimaler, nativer Markdown-Viewer für macOS mit Live-Reload |
-| `kalkuel` (Cask + Formel) | [Kalkül](https://github.com/tissanr/kalkuel) – Markdown-Editor, der rechnet: App und Kommandozeilen-Tool |
-| `tilingmac` | [TilingMac](https://github.com/tissanr/tiling-mac) – automatisches Tiling für macOS mit Hauptfenster, Fensterstapel und zehn Arbeitsflächen |
+| Name | Description |
+|------|-------------|
+| `mdview` | [MDView](https://github.com/tissanr/MumMD) – minimal native Markdown viewer for macOS with live reload |
+| `kalkuel` (cask + formula) | [Kalkül](https://github.com/tissanr/kalkuel) – Markdown editor that calculates: app and command line tool |
+| `tilingmac` | [TilingMac](https://github.com/tissanr/tiling-mac) – automatic tiling for macOS with a main window, a stack and ten workspaces |
 
 ```bash
 brew install tissanr/tap/mdview
@@ -18,14 +18,14 @@ brew install tissanr/tap/mdview
 
 ```bash
 brew install --cask tissanr/tap/kalkuel   # Kalkül.app
-brew install tissanr/tap/kalkuel          # `kalkuel` im Terminal (braucht Node)
+brew install tissanr/tap/kalkuel          # `kalkuel` in the terminal (needs Node)
 ```
 
-Kalkül ist noch nicht mit einer Apple Developer ID signiert: macOS verweigert den ersten Start. Einmal unter Systemeinstellungen → Datenschutz & Sicherheit → „Dennoch öffnen“ freigeben. `Formula/kalkuel.rb` und `Casks/kalkuel.rb` schreibt der Release-Workflow von tissanr/kalkuel – nicht hier von Hand ändern.
+Kalkül is not signed with an Apple Developer ID yet, so macOS refuses the first launch. Allow it once under System Settings → Privacy & Security → "Open Anyway". `Formula/kalkuel.rb` and `Casks/kalkuel.rb` are written by the release workflow of tissanr/kalkuel – do not edit them here by hand.
 
 ```bash
 brew install tissanr/tap/tilingmac
 tilingmac
 ```
 
-TilingMac wird lokal aus dem Quellcode gebaut (braucht die Xcode Command Line Tools). Nach jedem Update die Freigabe für die Bedienungshilfen neu erteilen.
+TilingMac is built from source on your Mac (needs the Xcode Command Line Tools). Grant Accessibility access again after every update.
