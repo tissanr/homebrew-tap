@@ -16,6 +16,7 @@ brew install tissanr/tap/mdview
 ```
 
 ```bash
+brew trust --tap tissanr/tap              # einmalig: Homebrew 7 lädt fremde Taps nur, wenn man ihnen vertraut
 brew install --cask tissanr/tap/kalkuel   # Kalkül.app
 brew install tissanr/tap/kalkuel          # `kalkuel` im Terminal (braucht Node)
 ```
