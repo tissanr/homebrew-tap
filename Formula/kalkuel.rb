@@ -2,9 +2,9 @@
 class Kalkuel < Formula
   desc "Markdown calculator for the command-line"
   homepage "https://github.com/tissanr/kalkuel"
-  url "https://github.com/tissanr/kalkuel/releases/download/v2026.12.04.2/kalkuel-2026.12.04.2.tar.gz"
-  version "2026.12.04.2"
-  sha256 "6e58384ddeb920a52ebf8e780641cecc5bef6188037816c3f882dfc41f8dbf4c"
+  url "https://github.com/tissanr/kalkuel/releases/download/v2026.12.07/kalkuel-2026.12.07.tar.gz"
+  version "2026.12.07"
+  sha256 "a9fac973968ef297257cb69ea6e4e60e073a10f8e2d30b93bd12bd66d4c1f026"
 
   depends_on "node"
 
