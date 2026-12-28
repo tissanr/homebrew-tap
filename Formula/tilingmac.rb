@@ -1,8 +1,8 @@
 class Tilingmac < Formula
   desc "Automatic tiling for macOS with a main window, a stack and ten workspaces"
   homepage "https://github.com/tissanr/tiling-mac"
-  url "https://github.com/tissanr/tiling-mac/archive/refs/tags/v0.3.5.tar.gz"
-  sha256 "2772be42fd9aacb986dabbea52335bb7ae00f9bb6c875e915741590c7f14c0f7"
+  url "https://github.com/tissanr/tiling-mac/archive/refs/tags/v0.3.6.tar.gz"
+  sha256 "a1a6dd3eee07fa454107b4129717f91672142706c12e293f262b2eb4cecdb858"
   license "MIT"
 
   depends_on macos: :ventura
